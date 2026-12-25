@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /dashboard
+Allow: /item/
+Disallow: /private-portal
+Disallow: /api/
+
+Sitemap: https://blueprints4nti.onrender.com/sitemap.xml
