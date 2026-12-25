@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "slug": "myfarm-ai-robotics",
+      "type": "project",
+      "status": "current",
+      "title": "MYFARM AI & Robotics Platform",
+      "summary": "Localized agricultural intelligence combining Gemini API crop diagnostics, soil pH tracking, and autonomous rover research for Navakholo farmers.",
+      "details": "Built for real smallholder farm impact in Kakamega County, MYFARM AI integrates weather telemetry, crop disease photo analysis, and input-output profit tracking.",
+      "date": "2026-12-25",
+      "fileUrl": ""
+    },
+    {
+      "id": "2",
+      "slug": "nti-etl10-recruitment-announcement",
+      "type": "doc",
+      "status": "current",
+      "title": "NTI-ETL10 Official Recruitment Announcement",
+      "summary": "Official recruitment charter and role brief for Vice Chairperson, Treasurer, Secretary, and Tech Operatives.",
+      "details": "Applications are open for disciplined youth ready to train in Web Development (PWAs), Artificial Intelligence, and Robotics & Systems Architecture. Contact +254 116 088 521 or ezrawanyama74@gmail.com.",
+      "date": "2026-12-25",
+      "fileUrl": ""
+    },
+    {
+      "id": "3",
+      "slug": "uopeople-student-hub-pwa",
+      "type": "achievement",
+      "status": "complete",
+      "title": "UoPeople Student Hub PWA Launch",
+      "summary": "Unified Progressive Web App connecting university portals, Brightspace, GPA tracking, and Ezrelyn Proctor AI.",
+      "details": "Engineered to run seamlessly on mobile devices with lightweight offline caching and quick student workflows.",
+      "date": "2026-10-15",
+      "fileUrl": ""
+    }
+  ]
+}

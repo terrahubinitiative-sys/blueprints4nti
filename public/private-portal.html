@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTI Private Portal | Admin</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .auth-box { max-width: 420px; margin: 48px auto; }
+    .form-grid { display: grid; gap: 12px; }
+    .field { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: #fff; font-size: 13.5px; }
+    .section-pane { display: none; }
+    .section-pane.active { display: block; }
+    .list-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+    .toast { margin-top: 10px; font-size: 13px; color: var(--gold); }
+  </style>
+  <meta name="google-site-verification" content="KnK7fMRavFEkhzW_yI5F8W7LAt7twSg7p9Aj5OWXHwc" />
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Admin Menu">
+    <div class="drawer-head">
+      <strong>Admin Menu</strong>
+      <button class="drawer-close" type="button" onclick="toggleDrawer(false)" aria-label="Close Menu">&times;</button>
+    </div>
+    <button class="side-btn active" data-tab="pictures">Upload Pictures</button>
+    <button class="side-btn" data-tab="projects">Upload Projects</button>
+    <button class="side-btn" data-tab="documents">Office Docs</button>
+    <button class="side-btn" data-tab="password">Change Password</button>
+    <a class="drawer-link" href="/dashboard" style="margin-top:8px;">Open Public Dashboard</a>
+    <a class="drawer-link" href="/">Landing Page</a>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" id="adminHam" type="button" onclick="toggleDrawer(true)" aria-label="Open Admin Menu" style="display:none;">&#9776;</button>
+      <a href="/" class="brand">
+        <img src="/images/nti-logo.jpg" alt="NTI Logo">
+        <div class="brand-text">
+          <div class="brand-title">NTI PRIVATE PORTAL</div>
+          <div class="brand-sub">Command Registry</div>
+        </div>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a href="/dashboard" class="btn-ghost">Dashboard</a>
+      <button id="logoutBtn" class="btn-danger" type="button" style="display:none;" onclick="logout()">Lock</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Password Gate -->
+    <section id="loginGate" class="panel auth-box">
+      <div style="font-size:11px;letter-spacing:1.6px;color:var(--gold);text-transform:uppercase;">Private Access</div>
+      <h1 style="margin:6px 0 8px;font-size:24px;">Enter Portal Password</h1>
+      <p style="color:var(--muted);font-size:13px;margin:0 0 14px;">Default password is <strong>Ezra</strong>. You can change it inside Admin.</p>
+      <form id="loginForm" class="form-grid">
+        <input id="loginPassword" class="field" type="password" placeholder="Private portal password" required>
+        <button class="btn-gold" type="submit">Unlock Private Portal →</button>
+      </form>
+      <div id="loginMsg" class="toast"></div>
+    </section>
+
+    <!-- Admin Workspace -->
+    <section id="adminWorkspace" style="display:none;">
+      <div class="dash-shell" style="min-height:auto;border:1px solid var(--border);border-radius:16px;overflow:hidden;">
+        <aside class="sidebar">
+          <div class="side-label">Admin Menu</div>
+          <button class="side-btn active" data-tab="pictures">Upload Pictures</button>
+          <button class="side-btn" data-tab="projects">Upload Projects</button>
+          <button class="side-btn" data-tab="documents">Office Docs</button>
+          <button class="side-btn" data-tab="password">Change Password</button>
+        </aside>
+
+        <div class="dash-main">
+          <!-- 1. Pictures -->
+          <div id="pane-pictures" class="section-pane active">
+            <div class="panel">
+              <h3>Upload Pictures with Description</h3>
+              <form id="picForm" class="form-grid">
+                <input class="field" name="title" placeholder="Picture title" required>
+                <textarea class="field" name="description" rows="3" placeholder="Picture description..." required></textarea>
+                <input class="field" name="file" type="file" accept="image/*">
+                <input class="field" name="url" placeholder="Or image URL (optional, e.g. /images/nti-registration.jpg)">
+                <button class="btn-gold" type="submit">Publish Picture</button>
+              </form>
+              <div id="picMsg" class="toast"></div>
+            </div>
+            <div class="panel" style="margin-top:16px;">
+              <h3>Published Pictures</h3>
+              <div id="picList"></div>
+            </div>
+          </div>
+
+          <!-- 2. Projects -->
+          <div id="pane-projects" class="section-pane">
+            <div class="panel">
+              <h3>Upload Project with Description</h3>
+              <form id="projForm" class="form-grid">
+                <input class="field" name="title" placeholder="Project title" required>
+                <textarea class="field" name="description" rows="3" placeholder="Project description..." required></textarea>
+                <select class="field" name="status" required>
+                  <option value="in progress">in progress</option>
+                  <option value="upcoming">upcoming</option>
+                  <option value="complete">complete</option>
+                </select>
+                <input class="field" name="lead" placeholder="Lead team (e.g. NTI-ETL10 Team)">
+                <input class="field" name="pct" type="number" min="0" max="100" placeholder="Progress % (0-100)">
+                <input class="field" name="file" type="file" accept="image/*">
+                
+                <textarea class="field" name="htmlNote" rows="6" placeholder="Paste full HTML note for project readers (headings, paragraphs, lists, tables)..."></textarea>
+                <label style="font-size:12px;color:var(--muted);">Attach PDF (optional)</label>
+                <input class="field" name="pdfFile" type="file" accept=".pdf,application/pdf">
+                <button class="btn-gold" type="submit">Publish Project</button>
+              </form>
+              <div id="projMsg" class="toast"></div>
+            </div>
+            <div class="panel" style="margin-top:16px;">
+              <h3>Published Projects</h3>
+              <div id="projList"></div>
+            </div>
+            <div class="panel" id="editProjPanel" style="margin-top:16px;display:none;">
+              <h3>Edit Full HTML Note / PDF — <span id="editProjTitle"></span></h3>
+              <form id="editProjForm" class="form-grid">
+                <input type="hidden" name="id" id="editProjId">
+                <select class="field" name="status" id="editProjStatus">
+                  <option value="in progress">in progress</option>
+                  <option value="upcoming">upcoming</option>
+                  <option value="complete">complete</option>
+                </select>
+                <textarea class="field" name="htmlNote" id="editProjHtml" rows="8" placeholder="Paste or update full HTML note..."></textarea>
+                <input class="field" name="pdfFile" id="editProjPdf" type="file" accept=".pdf,application/pdf">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn-gold" type="submit">Save HTML &amp; PDF</button>
+                  <button class="btn-ghost" type="button" onclick="document.getElementById('editProjPanel').style.display='none'">Cancel</button>
+                </div>
+              </form>
+              <div id="editProjMsg" class="toast"></div>
+            </div>
+          </div>
+
+          <!-- 3. Office Docs -->
+          <div id="pane-documents" class="section-pane">
+            <div class="panel">
+              <h3>Office — Upload Docs with Description</h3>
+              <form id="docForm" class="form-grid">
+                <input class="field" name="title" placeholder="Document title" required>
+                <textarea class="field" name="description" rows="3" placeholder="Document description..." required></textarea>
+                <input class="field" name="file" type="file" accept=".pdf,.doc,.docx,.txt,.md">
+                <input class="field" name="url" placeholder="Or document link (optional)">
+                <button class="btn-gold" type="submit">Upload Office Doc</button>
+              </form>
+              <div id="docMsg" class="toast"></div>
+            </div>
+            <div class="panel" style="margin-top:16px;">
+              <h3>Office Documents</h3>
+              <div id="docList"></div>
+            </div>
+          </div>
+
+          <!-- 4. Password -->
+          <div id="pane-password" class="section-pane">
+            <div class="panel" style="max-width:460px;">
+              <h3>Change Private Portal Password</h3>
+              <form id="pwForm" class="form-grid">
+                <input class="field" name="newPassword" type="password" placeholder="New private portal password" required>
+                <button class="btn-gold" type="submit">Save New Password</button>
+              </form>
+              <div id="pwMsg" class="toast"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let adminToken = localStorage.getItem('nti_admin_token') || '';
+
+    function toggleDrawer(open) {
+      document.getElementById('mobileDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function setTab(tab) {
+      document.querySelectorAll('.section-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(`pane-${tab}`).classList.add('active');
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      toggleDrawer(false);
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    function showWorkspace(authed) {
+      document.getElementById('loginGate').style.display = authed ? 'none' : 'block';
+      document.getElementById('adminWorkspace').style.display = authed ? 'block' : 'none';
+      document.getElementById('logoutBtn').style.display = authed ? 'inline-flex' : 'none';
+      document.getElementById('adminHam').style.display = authed ? '' : 'none';
+      if (authed) loadItems();
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function adminFetch(url, opts = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+      if (adminToken) headers['x-admin-token'] = adminToken;
+      const res = await fetch(url, Object.assign({}, opts, { headers }));
+      if (res.status === 401) {
+        adminToken = '';
+        localStorage.removeItem('nti_admin_token');
+        showWorkspace(false);
+        throw new Error('Session locked.');
+      }
+      return res;
+    }
+
+    async function loadItems() {
+      const res = await fetch('/api/portal-data');
+      const data = await res.json();
+
+      document.getElementById('picList').innerHTML = (data.pictures || []).map(p => `
+        <div class="list-item">
+          <div><strong>${p.title}</strong><div style="color:var(--muted);font-size:12.5px;">${p.description}</div><div style="font-size:11.5px;color:var(--cyan);">${p.url}</div></div>
+          <button class="btn-danger" onclick="delItem('pictures','${p.id}')">Delete</button>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">No pictures yet.</p>';
+
+      cachedProjects = data.projects || [];
+      document.getElementById('projList').innerHTML = cachedProjects.map(p => `
+        <div class="list-item">
+          <div><strong>${p.title}</strong> <span class="pill-loc" style="display:inline-block;margin-left:6px;">${p.status}</span><div style="color:var(--muted);font-size:12.5px;">${p.description}</div></div>
+          <div style="display:flex;gap:6px;"><button class="btn-ghost" type="button" onclick="openEditProject('${p.id}')">Edit HTML/PDF</button><button class="btn-danger" onclick="delItem('projects','${p.id}')">Delete</button></div>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">No projects yet.</p>';
+
+      document.getElementById('docList').innerHTML = (data.documents || []).map(d => `
+        <div class="list-item">
+          <div><strong>${d.title}</strong><div style="color:var(--muted);font-size:12.5px;">${d.description}</div>${d.url ? `<a href="${d.url}" target="_blank" style="color:var(--gold);font-size:12px;">Open file →</a>` : ''}</div>
+          <button class="btn-danger" onclick="delItem('documents','${d.id}')">Delete</button>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">No office docs yet.</p>';
+    }
+
+    async function delItem(kind, id) {
+      await adminFetch(`/api/admin/items/${kind}/${id}`, { method: 'DELETE' });
+  
+    let cachedProjects = [];
+    function openEditProject(id) {
+      const proj = cachedProjects.find(x => x.id === id);
+      if (!proj) return;
+      document.getElementById("editProjPanel").style.display = "block";
+      document.getElementById("editProjId").value = proj.id;
+      document.getElementById("editProjTitle").textContent = proj.title;
+      document.getElementById("editProjStatus").value = proj.status || "in progress";
+      document.getElementById("editProjHtml").value = proj.htmlNote || "";
+      document.getElementById("editProjPanel").scrollIntoView({ behavior: "smooth" });
+    }
+    document.getElementById("editProjForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editProjId").value;
+      const pdfFile = document.getElementById("editProjPdf").files[0];
+      const pdfData = pdfFile && pdfFile.size ? await fileToBase64(pdfFile) : null;
+      const res = await adminFetch("/api/admin/projects/" + id, {
+        method: "PUT",
+        body: JSON.stringify({
+          status: document.getElementById("editProjStatus").value,
+          htmlNote: document.getElementById("editProjHtml").value,
+          pdfData,
+          pdfName: pdfFile ? pdfFile.name : ""
+        })
+      });
+      const data = await res.json();
+      document.getElementById("editProjMsg").textContent = res.ok ? "Saved HTML note & PDF." : (data.error || "Error");
+      if (res.ok) { document.getElementById("editProjPdf").value = ""; loadItems(); }
+    });
+
+    loadItems();
+    }
+
+    async function logout() {
+      await adminFetch('/api/admin/logout', { method: 'POST' }).catch(() => {});
+      adminToken = '';
+      localStorage.removeItem('nti_admin_token');
+      showWorkspace(false);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('loginPassword').value;
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('loginMsg').textContent = data.error || 'Login failed.';
+        return;
+      }
+      adminToken = data.token;
+      localStorage.setItem('nti_admin_token', adminToken);
+      document.getElementById('loginMsg').textContent = '';
+      showWorkspace(true);
+    });
+
+    document.getElementById('picForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const file = fd.get('file');
+      const fileData = file && file.size ? await fileToBase64(file) : null;
+      const pdfFile = fd.get('pdfFile');
+      const pdfData = pdfFile && pdfFile.size ? await fileToBase64(pdfFile) : null;
+      const res = await adminFetch('/api/admin/pictures', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: fd.get('title'),
+          description: fd.get('description'),
+          url: fd.get('url'),
+          fileData,
+          fileName: file && file.name ? file.name : '',
+          htmlNote: fd.get('htmlNote') || '',
+          pdfData,
+          pdfName: pdfFile && pdfFile.name ? pdfFile.name : ''
+        })
+      });
+      const data = await res.json();
+      document.getElementById('picMsg').textContent = res.ok ? 'Picture published.' : (data.error || 'Error');
+      if (res.ok) { e.target.reset(); loadItems(); }
+    });
+
+    document.getElementById('projForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const file = fd.get('file');
+      const fileData = file && file.size ? await fileToBase64(file) : null;
+      const res = await adminFetch('/api/admin/projects', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: fd.get('title'),
+          description: fd.get('description'),
+          status: fd.get('status'),
+          lead: fd.get('lead'),
+          pct: fd.get('pct'),
+          fileData,
+          fileName: file && file.name ? file.name : ''
+        })
+      });
+      const data = await res.json();
+      document.getElementById('projMsg').textContent = res.ok ? 'Project published.' : (data.error || 'Error');
+      if (res.ok) { e.target.reset(); loadItems(); }
+    });
+
+    document.getElementById('docForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const file = fd.get('file');
+      const fileData = file && file.size ? await fileToBase64(file) : null;
+      const res = await adminFetch('/api/admin/documents', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: fd.get('title'),
+          description: fd.get('description'),
+          url: fd.get('url'),
+          fileData,
+          fileName: file && file.name ? file.name : ''
+        })
+      });
+      const data = await res.json();
+      document.getElementById('docMsg').textContent = res.ok ? 'Office document uploaded.' : (data.error || 'Error');
+      if (res.ok) { e.target.reset(); loadItems(); }
+    });
+
+    document.getElementById('pwForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const res = await adminFetch('/api/admin/password', {
+        method: 'POST',
+        body: JSON.stringify({ newPassword: fd.get('newPassword') })
+      });
+      const data = await res.json();
+      document.getElementById('pwMsg').textContent = res.ok ? data.message : (data.error || 'Error');
+      if (res.ok) e.target.reset();
+    });
+
+    (async () => {
+      const res = await fetch('/api/admin/session', {
+        headers: adminToken ? { 'x-admin-token': adminToken } : {}
+      });
+      const data = await res.json();
+      showWorkspace(Boolean(data.authenticated));
+    })();
+  </script>
+
+
+
+</body>
+</html>

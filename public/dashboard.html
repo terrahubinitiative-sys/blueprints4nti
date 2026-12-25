@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="KnK7fMRavFEkhzW_yI5F8W7LAt7twSg7p9Aj5OWXHwc" />
+  <title>NTI Member Dashboard | Navakholo TerraHub Initiative</title>
+  <meta name="description" content="Public member dashboard for Navakholo TerraHub Initiative (NTI) projects, pillars, pictures, documents, and shareable links.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard-polish.css">
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Dashboard Menu">
+    <div class="drawer-head">
+      <strong>NTI Main Menu</strong>
+      <button class="drawer-close" type="button" onclick="toggleDrawer(false)" aria-label="Close Menu">&times;</button>
+    </div>
+    <div id="drawerMenuMount"></div>
+    <a class="drawer-link" href="/" style="margin-top:8px;">← Landing Page</a>
+    <a class="drawer-link" href="mailto:terrahubinitiative@gmail.com">terrahubinitiative@gmail.com</a>
+    <a class="btn-wa" href="https://wa.me/254116088521" target="_blank" rel="noopener" style="margin-top:6px;">WhatsApp Us</a>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" type="button" onclick="toggleDrawer(true)" aria-label="Open Menu">&#9776;</button>
+      <a href="/" class="brand">
+        <img src="/images/nti-logo.jpg" alt="NTI Logo">
+        <div class="brand-text">
+          <div class="brand-title">NAVAKHOLO TERRAHUB INITIATIVE</div>
+          <div class="brand-sub">National Tech Intelligence</div>
+        </div>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a href="/" class="btn-ghost">Landing Page</a>
+      <a href="https://wa.me/254116088521" target="_blank" rel="noopener" class="btn-wa">WhatsApp Us</a>
+    </div>
+    <input id="searchInput" class="search-box" type="search" placeholder="Search projects, members, documents...">
+  </header>
+
+  <div class="dash-shell">
+    <aside class="sidebar" id="desktopSidebar">
+      <div class="side-label">Main Menu</div>
+      <button class="side-btn active" data-view="overview">Overview</button>
+      <button class="side-btn" data-view="projects">Projects <span class="side-count" id="cntProjects">8</span></button>
+      <button class="side-btn" data-view="pictures">Pictures</button>
+      <button class="side-btn" data-view="documents">Documents</button>
+      <button class="side-btn" data-view="members">Members</button>
+      <button class="side-btn" data-view="recruitment">Recruitment <span class="side-count">12</span></button>
+      <button class="side-btn" data-view="announcements">Announcements <span class="side-count">3</span></button>
+
+      <div class="side-label">Quick Access</div>
+      <button class="side-btn" data-view="analytics">Analytics</button>
+      <button class="side-btn" data-view="overview">Help &amp; Support</button>
+
+      <div class="panel" style="margin-top:auto; padding:12px;">
+        <div style="display:flex; gap:10px; align-items:center;">
+          <img src="/images/nti-logo.jpg" alt="NTI" style="width:42px;height:42px;border-radius:10px;object-fit:cover;">
+          <div>
+            <div style="font-weight:700;font-size:12.5px;">NTI Member Portal</div>
+            <div style="font-size:11px;color:var(--muted);">Command: NTI-ETL10</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-head">
+        <div>
+          <div style="font-size:11px;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase;">— Member Dashboard</div>
+          <h1>Welcome to <span>NTI Portal.</span></h1>
+          <div style="color:var(--muted);font-size:13.5px;">Here’s what’s happening across Navakholo TerraHub Initiative today.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="pill-loc" style="display:inline-block;">Bunyala Central, Navakholo, Kenya</span>
+          <span class="pill-loc" style="display:inline-block;">25 Dec 2026</span>
+        </div>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi"><strong id="kpiProjects">8</strong><span>Total Projects</span><small>↑ Active NTI-ETL10 pillars</small></div>
+        <div class="kpi"><strong>1,240+</strong><span>Active Members</span><small>↑ Open-access mobilization</small></div>
+        <div class="kpi"><strong id="kpiPictures">320+</strong><span>Pictures Uploaded</span><small>↑ Field &amp; gallery visuals</small></div>
+        <div class="kpi"><strong id="kpiDocs">186</strong><span>Documents Shared</span><small>↑ Charters &amp; briefs</small></div>
+      </section>
+
+      <div class="filter-row">
+        <div>
+          <h2 style="margin:0;font-size:20px;">Our Projects Featured Pillars</h2>
+          <div style="font-size:12px;color:var(--muted);">Current • Upcoming • Complete (with shareable links)</div>
+        </div>
+        <div class="chips" id="statusChips">
+          <button class="chip active" data-status="all">All</button>
+          <button class="chip" data-status="current">Current</button>
+          <button class="chip" data-status="upcoming">Upcoming</button>
+          <button class="chip" data-status="complete">Complete</button>
+        </div>
+      </div>
+
+      <section class="proj-grid" id="projGrid"></section>
+
+      
+      
+      <div class="dash-tabs" role="tablist" aria-label="Dashboard sections">
+        <button class="dash-tab is-active" type="button" data-view="overview">Overview</button>
+        <button class="dash-tab" type="button" data-view="projects">Projects</button>
+        <button class="dash-tab" type="button" data-view="gallery">Pictures</button>
+        <button class="dash-tab" type="button" data-view="docs">Documents</button>
+      </div>
+
+      <section id="gallerySection" style="margin-top:24px;">
+        <div class="filter-row">
+          <div>
+            <h2 style="margin:0;font-size:20px;">Published Pictures &amp; Field Gallery</h2>
+            <div style="font-size:12px;color:var(--muted);">Uploaded from the private portal</div>
+          </div>
+        </div>
+        <div class="proj-grid" id="picGrid"></div>
+      </section>
+
+      <section id="docsSection" data-section="documents" style="margin-top:24px;">
+        <div class="filter-row">
+          <div>
+            <h2 style="margin:0;font-size:20px;">Office Documents</h2>
+            <div style="font-size:12px;color:var(--muted);">Charters, briefs &amp; downloadable files</div>
+          </div>
+        </div>
+        <div class="panel" id="docGrid"></div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel">
+          <h3>Recent Activity &amp; Announcements</h3>
+          <div class="activity-row"><div><strong>NTI-ETL10 Recruitment Open</strong><div style="color:var(--muted);font-size:11.5px;">Vice Chair, Treasurer, Secretary &amp; Tech Operatives</div></div><span style="color:var(--muted);">Today</span></div>
+          <div class="activity-row"><div><strong>MyFarm AI Offline Brief</strong><div style="color:var(--muted);font-size:11.5px;">PyTorch robotics &amp; local GPU partnership note</div></div><span style="color:var(--muted);">20 Dec</span></div>
+          <div class="activity-row"><div><strong>Gallery Synced</strong><div style="color:var(--muted);font-size:11.5px;">10 field visuals linked to portal pillars</div></div><span style="color:var(--muted);">Active</span></div>
+        </div>
+
+        <div class="panel">
+          <h3>Recruitment Applications</h3>
+          <div class="app-row"><div><strong>Achieng Otieno</strong><div style="color:var(--muted);font-size:11.5px;">Software Dev</div></div><a class="badge-review" href="/item/nti-etl10-recruitment-announcement">Review</a></div>
+          <div class="app-row"><div><strong>Brian Mwangi</strong><div style="color:var(--muted);font-size:11.5px;">Network Tech</div></div><a class="badge-review" href="/item/nti-etl10-recruitment-announcement">Review</a></div>
+          <div class="app-row"><div><strong>Faith Nekesa</strong><div style="color:var(--muted);font-size:11.5px;">AI Tutor Support</div></div><a class="badge-review" href="/item/nti-etl10-recruitment-announcement">Review</a></div>
+        </div>
+
+        <div class="panel" style="text-align:center;">
+          <img src="/images/nti-registration.jpg" alt="Ezra Wanyama Waswa" style="width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);">
+          <div style="font-size:10px;letter-spacing:1.4px;color:var(--gold);margin-top:8px;">FOUNDER &amp; CHAIRPERSON</div>
+          <div style="font-weight:800;font-size:16px;">Ezra Wanyama Waswa</div>
+          <div style="font-size:12px;color:var(--muted);">The Smartphone Scientist</div>
+          <div class="sig-script" style="margin:6px 0;">Ezra W. Waswa</div>
+          <div class="pill-loc" style="display:inline-block;">Member ID: NTI-ETL10</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>© 2026 NTI — Navakholo TerraHub Initiative. All Rights Reserved.</span>
+    <div>
+      <a href="/">Landing Page</a>
+      <a href="https://wa.me/254116088521" target="_blank" rel="noopener">WhatsApp Us</a>
+      <a href="mailto:terrahubinitiative@gmail.com">terrahubinitiative@gmail.com</a>
+      <span style="margin-left:12px;">Bunyala Central, Navakholo, Kenya</span>
+    </div>
+  </footer>
+
+  <script>
+    const PILLARS = [
+      { slug: 'myfarm-ai-robotics', title: 'Farming Robots & MyFarm AI', status: 'current', pct: 68, lead: 'Robotics Team', img: '/images/pillar-farming.jpg', desc: 'Offline PyTorch farming intelligence & autonomous field units.' },
+      { slug: 'nti-etl10-recruitment-announcement', title: 'Every School AI Tutor', status: 'current', pct: 54, lead: 'AI & EdTech Team', img: '/images/pillar-ai-tutor.jpg', desc: 'Localized AI learning assistants for Bunyala schools.' },
+      { slug: 'uopeople-student-hub-pwa', title: 'Our Own Fiber Network', status: 'upcoming', pct: 25, lead: 'Network Team', img: '/images/pillar-fiber.jpg', desc: 'Community connectivity & resilient local infrastructure.' },
+      { slug: 'smart-water-iot', title: 'Smart Water For All', status: 'complete', pct: 100, lead: 'Systems Team', img: '/images/pillar-water.jpg', desc: 'Solar-powered water kiosks with telemetry monitoring.' }
+    ];
+
+    let activeStatus = 'all';
+    let query = '';
+
+    function toggleDrawer(open) {
+      document.getElementById('mobileDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function mountDrawerMenu() {
+      const src = document.getElementById('desktopSidebar');
+      const dst = document.getElementById('drawerMenuMount');
+      dst.innerHTML = src.innerHTML;
+      dst.querySelectorAll('.side-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
+          const targetView = btn.dataset.view;
+          document.querySelectorAll(`.side-btn[data-view="${targetView}"]`).forEach(b => b.classList.add('active'));
+          toggleDrawer(false);
+        };
+      });
+    }
+
+    function render() {
+      const list = PILLARS.filter(p =>
+        (activeStatus === 'all' || p.status === activeStatus) &&
+        (!query || p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query))
+      );
+      document.getElementById('projGrid').innerHTML = list.map(p => `
+        <article class="proj-card">
+          <div class="proj-thumb">
+            <img src="${p.img}" alt="${p.title}">
+            <span class="status-pill">● ${p.status[0].toUpperCase() + p.status.slice(1)}</span>
+          </div>
+          <div class="proj-body">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);"><span>Progress</span><span>${p.pct}%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${p.pct}%"></div></div>
+            <div class="proj-foot">
+              <span>Lead: ${p.lead}</span>
+              <div>
+                <a href="/item/${p.slug}">Open →</a>
+                <button onclick="copyShare('/item/${p.slug}', this)">Share</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('') || '<p style="color:var(--muted);">No matching items.</p>';
+    }
+
+    function copyShare(routePath, btn) {
+      navigator.clipboard.writeText(location.origin + routePath).then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = 'Share', 1400);
+      });
+    }
+
+    document.querySelectorAll('#statusChips .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#statusChips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeStatus = btn.dataset.status;
+        render();
+
+    async function syncPortalData() {
+      try {
+        const res = await fetch("/api/portal-data");
+        if (!res.ok) return;
+        const data = await res.json();
+        const pics = Array.isArray(data.pictures) ? data.pictures : [];
+        const docs = Array.isArray(data.documents) ? data.documents : [];
+        const projs = Array.isArray(data.projects) ? data.projects : [];
+
+        if (projs.length) {
+          PILLARS.length = 0;
+          projs.forEach(item => {
+            const st = item.status === "in progress" ? "current" : item.status;
+            PILLARS.push({
+              slug: item.slug,
+              title: item.title,
+              status: st,
+              pct: Number(item.pct ?? 50),
+              lead: item.lead || "NTI-ETL10 Team",
+              img: item.img || "/images/pillar-solution.jpg",
+              desc: item.description
+            });
+          });
+          document.getElementById("cntProjects").textContent = String(PILLARS.length);
+          document.getElementById("kpiProjects").textContent = String(PILLARS.length);
+          render();
+        }
+
+        const picGrid = document.getElementById("picGrid");
+        if (picGrid) {
+          document.getElementById("kpiPictures").textContent = String(pics.length);
+          picGrid.innerHTML = pics.map(pic => `
+            <article class="proj-card">
+              <div class="proj-thumb">
+                <img src="${pic.url || "/images/nti-registration.jpg"}" alt="${pic.title}" onerror="this.src='/images/nti-registration.jpg'">
+                <span class="status-pill">Gallery</span>
+              </div>
+              <div class="proj-body">
+                <h3>${pic.title}</h3>
+                <p>${pic.description}</p>
+                <div class="proj-foot">
+                  <span>${pic.createdAt || ""}</span>
+                  <a href="/item/${pic.id}">View →</a>
+                </div>
+              </div>
+            </article>
+          `).join("") || "<p style=\"color:var(--muted);\">No pictures published yet.</p>";
+        }
+
+        const docGrid = document.getElementById("docGrid");
+        if (docGrid) {
+          document.getElementById("kpiDocs").textContent = String(docs.length);
+          docGrid.innerHTML = docs.map(doc => `
+            <div class="activity-row">
+              <div>
+                <strong>${doc.title}</strong>
+                <div style="color:var(--muted);font-size:12px;">${doc.description}</div>
+              </div>
+              ${doc.url ? `<a class="badge-review" href="${doc.url}" target="_blank" rel="noopener">Open</a>` : `<span style="color:var(--muted);">${doc.createdAt || ""}</span>`}
+            </div>
+          `).join("") || "<p style=\"color:var(--muted);\">No documents uploaded yet.</p>";
+        }
+      } catch {}
+    }
+    syncPortalData();
+
+      };
+    });
+
+    document.querySelectorAll('#desktopSidebar .side-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#desktopSidebar .side-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      };
+    });
+
+    document.getElementById('searchInput').oninput = (e) => {
+      query = e.target.value.trim().toLowerCase();
+      render();
+    };
+
+    mountDrawerMenu();
+    render();
+  </script>
+  <script src="/dashboard-sync.js"></script>
+
+<script>
+(function () {
+  const SECTIONS = [
+    'overview',
+    'projects',
+    'pictures',
+    'documents',
+    'members',
+    'recruitment',
+    'announcements',
+    'analytics'
+  ];
+
+  function findSectionEl(key) {
+    return (
+      document.querySelector('[data-section="' + key + '"]') ||
+      document.getElementById(key + 'Section') ||
+      document.getElementById(key) ||
+      null
+    );
+  }
+
+  function closeDrawer() {
+    const drawer = document.querySelector('.drawer, .sidebar-drawer, .nav-drawer, #drawer, #menuDrawer, .menu-open');
+    if (drawer) drawer.classList.remove('open', 'active', 'show', 'is-open');
+    document.body.classList.remove('drawer-open', 'menu-open', 'nav-open');
+    const backdrop = document.querySelector('.drawer-backdrop, .backdrop, .overlay.show, .overlay.open');
+    if (backdrop) {
+      backdrop.classList.remove('show', 'open', 'active');
+      backdrop.style.display = 'none';
+    }
+  }
+
+  function showView(view) {
+    const target = SECTIONS.includes(view) ? view : 'overview';
+
+    // Update pill tabs
+    document.querySelectorAll('.dash-tab[data-view]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.view === target);
+    });
+
+    // Update drawer / sidebar active state
+    document.querySelectorAll('aside a, aside button, nav a, nav button, .drawer a, .drawer button').forEach((el) => {
+      const label = (el.textContent || '').trim().toLowerCase();
+      const matches =
+        label === target ||
+        (target === 'pictures' && label.startsWith('pictures')) ||
+        (target === 'projects' && label.startsWith('projects')) ||
+        (target === 'documents' && label.startsWith('documents')) ||
+        (target === 'recruitment' && label.startsWith('recruitment')) ||
+        (target === 'announcements' && label.startsWith('announcements'));
+      el.classList.toggle('active', matches);
+    });
+
+    const projGrid = document.getElementById('projGrid');
+    const projSec = projGrid ? projGrid.closest('section') : null;
+    const picSec = document.getElementById('gallerySection');
+    const docSec = document.getElementById('docsSection');
+    const kpiSec = document.querySelector('.kpi-grid, .stats-grid');
+    const kpiWrap = kpiSec ? kpiSec.closest('section') : null;
+    const bottomSec = document.querySelector('.bottom-grid');
+
+    // Reset visibility first
+    [projSec, picSec, docSec, bottomSec].forEach((el) => {
+      if (el) el.style.display = '';
+    });
+    if (kpiWrap && kpiWrap !== projSec && kpiWrap !== picSec && kpiWrap !== docSec) {
+      kpiWrap.style.display = '';
+    }
+
+    if (target === 'overview') {
+      // Keep overview clean
+    } else if (target === 'projects') {
+      if (picSec) picSec.style.display = 'none';
+      if (docSec) docSec.style.display = 'none';
+    } else if (target === 'pictures') {
+      if (projSec) projSec.style.display = 'none';
+      if (docSec) docSec.style.display = 'none';
+    } else if (target === 'documents') {
+      if (projSec) projSec.style.display = 'none';
+      if (picSec) picSec.style.display = 'none';
+    } else {
+      // members, recruitment, announcements, analytics -> focus extra panel if present
+      const extra = findSectionEl(target);
+      if (extra) {
+        extra.style.display = '';
+        extra.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    closeDrawer();
+  }
+
+  // Bind pill tabs
+  document.querySelectorAll('.dash-tab[data-view]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showView(btn.dataset.view);
+    });
+  });
+
+  // Bind hamburger menu items by text
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('a, button');
+    if (!item) return;
+    if (item.closest('.dash-tabs')) return;
+    const href = item.getAttribute('href') || '';
+    if (href && href !== '#' && !href.startsWith('#')) return;
+
+    const txt = (item.textContent || '').trim().toLowerCase();
+    const map = {
+      overview: 'overview',
+      projects: 'projects',
+      pictures: 'pictures',
+      documents: 'documents',
+      members: 'members',
+      recruitment: 'recruitment',
+      announcements: 'announcements',
+      analytics: 'analytics'
+    };
+    const key = Object.keys(map).find((k) => txt === k || txt.startsWith(k + ' '));
+    if (key && (item.closest('.drawer, .sidebar, .nav-drawer, aside, nav, [class*="menu"]'))) {
+      e.preventDefault();
+      showView(map[key]);
+    }
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  function setDocTab(view) {
+    const projGrid = document.getElementById('projGrid');
+    const projSec = projGrid ? projGrid.closest('section') : null;
+    const picSec = document.getElementById('gallerySection');
+    const docSec = document.getElementById('docsSection');
+    const bottomSec = document.querySelector('.bottom-grid');
+
+    [projSec, picSec, docSec, bottomSec].forEach((el) => {
+      if (el) el.style.display = '';
+    });
+
+    if (view === 'documents') {
+      if (projSec) projSec.style.display = 'none';
+      if (picSec) picSec.style.display = 'none';
+      if (docSec) {
+        docSec.style.display = 'block';
+        docSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else if (view === 'projects') {
+      if (picSec) picSec.style.display = 'none';
+      if (docSec) docSec.style.display = 'none';
+    } else if (view === 'pictures') {
+      if (projSec) projSec.style.display = 'none';
+      if (docSec) docSec.style.display = 'none';
+    }
+
+    document.querySelectorAll('.dash-tab[data-view]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.view === view);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('button, a');
+    if (!target) return;
+    const viewAttr = target.getAttribute('data-view');
+    const label = (target.textContent || '').trim().toLowerCase();
+    if (viewAttr === 'documents' || label === 'documents' || label.startsWith('documents ')) {
+      const href = target.getAttribute('href') || '';
+      if (!href || href === '#' || href.startsWith('#')) {
+        e.preventDefault();
+        setDocTab('documents');
+        document.body.classList.remove('drawer-open', 'menu-open', 'nav-open');
+      }
+    }
+  });
+})();
+</script>
+
+
+
+
+</body>
+</html>

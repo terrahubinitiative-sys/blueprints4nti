@@ -1,0 +1,108 @@
+{
+  "auth": {
+    "passwordHash": "70f4fac203ef8065e981bc569deff09c1abf87cfd837e3e88dab5d19317f25a6",
+    "updatedAt": "2026-12-25T08:43:37.848Z"
+  },
+  "pictures": [
+    {
+      "id": "pic-1798188706559",
+      "title": "All junior and senior secondary school should have access to Digital Education",
+      "description": "<section class=\"nti-note\">\n  <div class=\"nti-note-badge\">NTI Field Brief • Offline Assessment Pilot</div>\n  <h2>Offline Tablet Examination Hall — Mathematics Paper 1 Simulation</h2>\n  <p>\n    This visual captures a structured, paperless examination hall environment where candidates complete\n    <strong>Mathematics Paper 1 (Section A)</strong> on tablets running an offline exam session with live timers,\n    question counters, and local proctor oversight.\n  </p>\n\n  <div class=\"nti-note-grid\">\n    <div class=\"nti-note-box\">\n      <h3>Hall &amp; Session Controls</h3>\n      <ul>\n        <li><strong>Shift Schedule:</strong> Timed windows (e.g., 08:00–10:00) with countdown telemetry.</li>\n        <li><strong>Zero-Paper Policy:</strong> Tablet-only exam delivery with clear conduct rules.</li>\n        <li><strong>Device Discipline:</strong> No talking, no phones, focus and integrity enforced.</li>\n      </ul>\n    </div>\n    <div class=\"nti-note-box\">\n      <h3>Relevance to NTI &amp; Ezrelyn Proctor</h3>\n      <ul>\n        <li>Validates low-bandwidth / offline-first assessment workflows for rural schools.</li>\n        <li>Aligns with <strong>Ezrelyn AI Proctor System</strong> timed exams and structured reports.</li>\n        <li>Supports local server caching before sync to regional education desks.</li>\n      </ul>\n    </div>\n  </div>\n\n  <h3>Pilot Rollout Checklist</h3>\n  <table>\n    <thead>\n      <tr>\n        <th>Layer</th>\n        <th>Requirement</th>\n        <th>Target Status</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>Hardware</td>\n        <td>Charged tablets, stands/folios, backup power &amp; local LAN server</td>\n        <td>In Progress</td>\n      </tr>\n      <tr>\n        <td>Software</td>\n        <td>Offline question bank, timer lock, auto-save &amp; exportable logs</td>\n        <td>Testing</td>\n      </tr>\n      <tr>\n        <td>Governance</td>\n        <td>Invigilator briefing, attendance registry &amp; incident audit trail</td>\n        <td>Planned</td>\n      </tr>\n    </tbody>\n  </table>\n\n  <p class=\"nti-note-foot\">\n    <strong>Note:</strong> Reference photo is a demonstration/simulation visual for testing portal formatting;\n    verify official KNEC/MoE directives before any live national exam deployment.\n  </p>\n</section>",
+      "url": "/uploads/1798188706400-1000092105.jpg",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "pic-1",
+      "title": "Community Connectivity & Infrastructure",
+      "description": "Field notes from Bunyala Central network planning.",
+      "url": "/images/pillar-fiber.jpg",
+      "createdAt": "2026-12-25"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1798190544607",
+      "slug": "agtech-in-the-community-4609",
+      "title": "Agtech in the community",
+      "description": "Let's bring tech to the community",
+      "status": "in progress",
+      "pct": 10,
+      "lead": "NTI-ETL01",
+      "img": "/uploads/1798190544603-1000092081.jpg",
+      "htmlNote": "",
+      "pdfUrl": "",
+      "pdfName": "",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "proj-1",
+      "slug": "myfarm-ai-robotics",
+      "title": "Farming Robots & MyFarm AI",
+      "description": "Offline PyTorch farming intelligence & autonomous field units.",
+      "status": "in progress",
+      "pct": 68,
+      "lead": "Robotics Team",
+      "img": "/images/pillar-farming.jpg",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "proj-2",
+      "slug": "nti-etl10-recruitment-announcement",
+      "title": "Every School AI Tutor",
+      "description": "Localized AI learning assistants for Bunyala schools.",
+      "status": "in progress",
+      "pct": 54,
+      "lead": "AI & EdTech Team",
+      "img": "/images/pillar-ai-tutor.jpg",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "proj-3",
+      "slug": "uopeople-student-hub-pwa",
+      "title": "Our Own Fiber Network",
+      "description": "Community connectivity & resilient local infrastructure.",
+      "status": "upcoming",
+      "pct": 25,
+      "lead": "Network Team",
+      "img": "/images/pillar-fiber.jpg",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "proj-4",
+      "slug": "smart-water-iot",
+      "title": "Smart Water For All",
+      "description": "Solar-powered water kiosks with telemetry monitoring.",
+      "status": "complete",
+      "pct": 100,
+      "lead": "Systems Team",
+      "img": "/images/pillar-water.jpg",
+      "createdAt": "2026-12-25"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-1798190468522",
+      "title": "NTI POLICIES",
+      "description": "Policy number 01",
+      "url": "/uploads/1798190468519-NTI_policies_001.pdf",
+      "fileName": "1798190468519-NTI_policies_001.pdf",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "doc-1798189054490",
+      "title": "Recruitment form",
+      "description": "Download it and send it through our NTI WhatsApp after filling it",
+      "url": "/uploads/1798189054476-NTI_recruitment_notice_True.pdf",
+      "fileName": "1798189054476-NTI_recruitment_notice_True.pdf",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "doc-1",
+      "title": "NTI-ETL10 Founding Charter Brief",
+      "description": "Summary of community mobilization and open-access training pillars.",
+      "url": "",
+      "fileName": "",
+      "createdAt": "2026-12-25"
+    }
+  ]
+}
